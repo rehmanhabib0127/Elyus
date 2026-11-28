@@ -563,6 +563,25 @@
 
 /* studio page extras */
 .value-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+
+/* Studio stat row — match dark-section "Proof" style (gradient white numbers) */
+.studio-stats .stat .num{
+  font-size:44px;font-weight:600;letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--ink),var(--blue));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.studio-stats .stat .label{font-size:14px;color:var(--muted);margin-top:6px;}
+
+/* Team photo placeholder */
+.team-photo-placeholder{
+  width:100%;aspect-ratio:4/3;border-radius:14px;margin-bottom:20px;
+  background:var(--border-light);
+  border:1.5px dashed var(--muted);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;color:var(--muted);
+}
+.team-photo-placeholder svg{width:48px;height:48px;opacity:.5;}
+.team-photo-placeholder span{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.6;}
 .value-card{border:1px solid var(--border-light);border-radius:18px;padding:30px;background:var(--offwhite);transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;}
 @media (hover:hover){
   .value-card:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(20,25,60,.1);border-color:var(--blue);}

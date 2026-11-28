@@ -20,11 +20,23 @@ if(siteHeader){
   window.addEventListener('scroll', setHeaderState, { passive:true });
 }
 
-// Initial opening curtain animation cleanup
+// Initial opening curtain animation — only on first visit per session
 const introEl = document.getElementById('elyfoIntro');
 if(introEl){
-  setTimeout(() => {
+  if(sessionStorage.getItem('elyusIntroSeen')){
+    // Skip animation immediately for subsequent pages
     introEl.classList.add('hidden');
-  }, 1900);
+    // Also fast-forward hero enter animations (remove long delays)
+    document.querySelectorAll('.enter').forEach(el => {
+      el.style.animationDelay = '0s';
+      el.style.animationDuration = '0.4s';
+    });
+  } else {
+    // First visit: play animation, then mark as seen
+    sessionStorage.setItem('elyusIntroSeen', '1');
+    setTimeout(() => {
+      introEl.classList.add('hidden');
+    }, 1900);
+  }
 }
 

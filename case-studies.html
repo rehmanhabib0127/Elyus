@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="chatbot.css">
 </head>
 <body>
 <div class="elyfo-intro" id="elyfoIntro" aria-hidden="true">
@@ -35,20 +36,24 @@
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </a>
           <div class="mega">
-            <div class="mega-inner">
-              <div class="mega-col">
-                <h4>Website Development</h4>
-                <p>One-pagers, business sites, webshops &amp; tailored builds.</p>
-              </div>
-              <div class="mega-col">
-                <h4>Growth Services</h4>
-                <p>SEO, conversion, analytics &amp; AI — ongoing growth.</p>
+            <div class="mega-card">
+              <div class="mega-grid">
+                <a class="mega-item" href="services.html#build">
+                  <span class="mega-item-title">Website Development</span>
+                  <span class="mega-item-sub">One-pagers, business sites, webshops &amp; tailored builds.</span>
+                </a>
+                <a class="mega-item" href="services.html#growth">
+                  <span class="mega-item-title">Growth Services</span>
+                  <span class="mega-item-sub">SEO, conversion, analytics &amp; AI — ongoing growth.</span>
+                </a>
               </div>
               <div class="mega-foot">
-                <span>Not sure which you need?</span>
-                <div class="actions">
-                  <a href="services.html#contact" class="primary">Let's talk →</a>
-                  <a href="#" class="secondary">WhatsApp</a>
+                <span class="mega-foot-text">Not sure which you need?</span>
+                <div class="mega-foot-actions">
+                  <a href="#contact" class="btn-mega-dark">Let's talk
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </a>
+                  <a href="https://wa.me/14849006722" target="_blank" rel="noopener noreferrer" class="btn-mega-light">WhatsApp</a>
                 </div>
               </div>
             </div>
@@ -226,5 +231,6 @@
   </div>
 </footer>
 <script src="script.js"></script>
+<script src="chatbot.js"></script>
 </body>
 </html>

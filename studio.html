@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="chatbot.css">
 </head>
 <body>
 <div class="elyfo-intro" id="elyfoIntro" aria-hidden="true">
@@ -35,20 +36,24 @@
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
           </a>
           <div class="mega">
-            <div class="mega-inner">
-              <div class="mega-col">
-                <h4>Website Development</h4>
-                <p>One-pagers, business sites, webshops &amp; tailored builds.</p>
-              </div>
-              <div class="mega-col">
-                <h4>Growth Services</h4>
-                <p>SEO, conversion, analytics &amp; AI — ongoing growth.</p>
+            <div class="mega-card">
+              <div class="mega-grid">
+                <a class="mega-item" href="services.html#build">
+                  <span class="mega-item-title">Website Development</span>
+                  <span class="mega-item-sub">One-pagers, business sites, webshops &amp; tailored builds.</span>
+                </a>
+                <a class="mega-item" href="services.html#growth">
+                  <span class="mega-item-title">Growth Services</span>
+                  <span class="mega-item-sub">SEO, conversion, analytics &amp; AI — ongoing growth.</span>
+                </a>
               </div>
               <div class="mega-foot">
-                <span>Not sure which you need?</span>
-                <div class="actions">
-                  <a href="services.html#contact" class="primary">Let's talk →</a>
-                  <a href="#" class="secondary">WhatsApp</a>
+                <span class="mega-foot-text">Not sure which you need?</span>
+                <div class="mega-foot-actions">
+                  <a href="#contact" class="btn-mega-dark">Let's talk
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  </a>
+                  <a href="https://wa.me/14849006722" target="_blank" rel="noopener noreferrer" class="btn-mega-light">WhatsApp</a>
                 </div>
               </div>
             </div>
@@ -90,7 +95,7 @@
 
 <section class="light-section">
   <div class="container">
-    <div class="stat-row reveal">
+    <div class="stat-row reveal studio-stats">
       <div class="stat"><div class="num">5 days</div><div class="label">to launch</div></div>
       <div class="stat"><div class="num">98</div><div class="label">avg. performance</div></div>
       <div class="stat"><div class="num">100+</div><div class="label">sites delivered</div></div>
@@ -102,14 +107,26 @@
     </div>
     <div class="team-grid">
       <div class="team-card reveal">
-        <div class="avatar">A</div>
-        <h4>Team Member One</h4>
+        <div class="team-photo-placeholder" aria-label="Founder photo coming soon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="18" r="8" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M6 42c0-9.94 8.06-18 18-18s18 8.06 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Photo coming soon</span>
+        </div>
+        <h4>Founder</h4>
         <div class="role">Design &amp; Strategy</div>
         <p>Leads every project from first call to final pixel, keeping design decisions tied to real business goals.</p>
       </div>
       <div class="team-card reveal">
-        <div class="avatar">B</div>
-        <h4>Team Member Two</h4>
+        <div class="team-photo-placeholder" aria-label="Co-Founder photo coming soon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="18" r="8" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M6 42c0-9.94 8.06-18 18-18s18 8.06 18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Photo coming soon</span>
+        </div>
+        <h4>Co-Founder</h4>
         <div class="role">Engineering &amp; Growth</div>
         <p>Builds fast, clean, maintainable sites and handles the SEO, analytics and AI-search visibility work that keeps them earning after launch.</p>
       </div>
@@ -248,5 +265,6 @@
   </div>
 </footer>
 <script src="script.js"></script>
+<script src="chatbot.js"></script>
 </body>
 </html>
