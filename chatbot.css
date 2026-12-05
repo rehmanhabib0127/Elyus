@@ -23,19 +23,53 @@
   padding: 11px 20px;
   background: linear-gradient(135deg, #090d1c, #18245c);
   color: #fff;
-  border: none;
+  border: 1px solid rgba(122, 143, 255, 0.28);
   border-radius: 999px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 4px 18px rgba(10,14,30,0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 18px rgba(10,14,30,0.35), 0 0 0 0 rgba(58,86,255,0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
   letter-spacing: -0.01em;
+  animation: ely-pill-idle 3.4s ease-in-out infinite;
 }
-#elyChatPill svg { width: 16px; height: 16px; flex-shrink: 0; }
-#elyChatPill:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(10,14,30,0.4); }
+#elyChatPill svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  animation: ely-pill-icon 3.4s ease-in-out infinite;
+}
+#elyChatPill:hover {
+  animation: none;
+  transform: translateY(-2px);
+  border-color: rgba(122, 143, 255, 0.6);
+  box-shadow: 0 8px 26px rgba(10,14,30,0.42), 0 0 18px rgba(58,86,255,0.3);
+}
+#elyChatPill:hover svg { animation: none; }
+
+@keyframes ely-pill-idle {
+  0%, 100% {
+    box-shadow: 0 4px 18px rgba(10,14,30,0.35), 0 0 0 0 rgba(58,86,255,0.32);
+  }
+  50% {
+    box-shadow: 0 6px 22px rgba(10,14,30,0.4), 0 0 0 7px rgba(58,86,255,0);
+  }
+}
+@keyframes ely-pill-icon {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-1.5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #elyChatPill,
+  #elyChatPill svg,
+  #elyChatWindow,
+  .ely-bubble {
+    animation: none;
+  }
+}
 
 /* Collapsed state */
 #elyChatWidget.ely-collapsed #elyChatPill   { display: flex; }

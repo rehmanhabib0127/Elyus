@@ -132,8 +132,8 @@
 
   /* ── Inject HTML ─────────────────────────────────────────── */
   document.body.insertAdjacentHTML('beforeend', `
-    <div id="elyChatWidget">
-      <button id="elyChatPill" aria-label="Open chat">
+    <div id="elyChatWidget" class="ely-collapsed">
+      <button id="elyChatPill" type="button" aria-label="Open chat" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
         Chat with us
       </button>
@@ -173,9 +173,18 @@
   const sendBtn  = document.getElementById('elyChatSend');
 
   /* ── Open / collapse ─────────────────────────────────────── */
-  function collapseChat() { widget.classList.add('ely-collapsed'); }
-  function expandChat()   {
+  var started = false;
+  function collapseChat() {
+    widget.classList.add('ely-collapsed');
+    pill.setAttribute('aria-expanded', 'false');
+  }
+  function expandChat() {
     widget.classList.remove('ely-collapsed');
+    pill.setAttribute('aria-expanded', 'true');
+    if (!started) {
+      started = true;
+      go('start');
+    }
     setTimeout(function() { msgsEl.scrollTop = msgsEl.scrollHeight; }, 60);
     input.focus();
   }
@@ -287,7 +296,6 @@
     });
   }
 
-  /* ── Boot ────────────────────────────────────────────────── */
-  go('start');
+  /* ── Ready (starts collapsed until clicked) ──────────────── */
 
 })();
