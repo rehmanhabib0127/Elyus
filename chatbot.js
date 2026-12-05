@@ -4,21 +4,34 @@
 (function () {
   'use strict';
 
+  const WA_BOOK = 'https://wa.me/923394263005?text=Hi%20Elyus%2C%20I%20want%20to%20book%20a%20strategy%20call%20about%20a%20project.';
+  const WA_CHAT = 'https://wa.me/923394263005?text=Hi%20Elyus%2C%20I%20found%20you%20on%20your%20website%20and%20want%20to%20talk%20about%20a%20project.';
+
   /* ── Conversation tree (trimmed) ─────────────────────────── */
   const flows = {
 
     start: {
-      bot: ["Hey! 👋 What can I help you with?"],
+      bot: ["Hey! 👋 I'm the Elyus assistant. What can I help you with?"],
       replies: [
-        { label: '💰 Pricing',       next: 'pricing'  },
-        { label: '⏱ Timeline',       next: 'timeline' },
-        { label: '🛠 What you build', next: 'services' },
-        { label: '📞 Book a call',   next: 'book'     },
+        { label: '🤖 AI & Automation', next: 'ai'       },
+        { label: '🌐 Websites & SEO',  next: 'services' },
+        { label: '💰 Pricing',         next: 'pricing'  },
+        { label: '📞 Book a call',     next: 'book'     },
+      ]
+    },
+
+    ai: {
+      bot: ["We build custom AI chatbots and agents, workflow automations linking your website and CRM, and internal AI tools that save your team hours every week."],
+      replies: [
+        { label: '💰 Pricing',     next: 'pricing' },
+        { label: '⏱ Timeline',     next: 'timeline' },
+        { label: '📞 Book a call', next: 'book'    },
+        { label: '🏠 Menu',        next: 'start'   },
       ]
     },
 
     pricing: {
-      bot: ["Pricing depends on scope — a one-pager costs less than a full site or webshop. We give you a fixed quote after a quick call. What are you after?"],
+      bot: ["Pricing depends on scope. A focused one-page site or chatbot costs less than a full website with workflow automation. We give you a clear fixed quote after a quick call. What are you looking for?"],
       replies: [
         { label: 'One-page site',    next: 'price_one'    },
         { label: 'Business website', next: 'price_biz'    },
@@ -27,28 +40,28 @@
       ]
     },
     price_one: {
-      bot: ["A one-pager is a single, high-impact page — perfect for launches or personal brands. Fast to build, conversion-first by design."],
-      cta: { label: 'Book a free call →', href: '#contact' },
+      bot: ["A One-page site is a single focused page for launches, campaigns, and personal brands. Fast to launch and built to capture leads."],
+      cta: { label: 'Book a strategy call →', href: WA_BOOK },
       replies: [{ label: '← Back', next: 'pricing' }, { label: '🏠 Menu', next: 'start' }]
     },
     price_biz: {
-      bot: ["A multi-page business site gives your brand a full home online — multiple pages, SEO foundations and lead capture built in from day one."],
-      cta: { label: 'Book a free call →', href: '#contact' },
+      bot: ["A Business website gives your company a multi-page home with SEO foundations and lead capture built in from day one."],
+      cta: { label: 'Book a strategy call →', href: WA_BOOK },
       replies: [{ label: '← Back', next: 'pricing' }, { label: '🏠 Menu', next: 'start' }]
     },
     price_shop: {
-      bot: ["Webshop pricing depends on products, integrations and payment setup. Best scoped on a quick call so you get an accurate number."],
-      cta: { label: 'Book a free call →', href: '#contact' },
+      bot: ["Webshop pricing depends on products, integrations, and payment setup. We scope it on a quick call so you get an accurate quote."],
+      cta: { label: 'Book a strategy call →', href: WA_BOOK },
       replies: [{ label: '← Back', next: 'pricing' }, { label: '🏠 Menu', next: 'start' }]
     },
     price_custom: {
-      bot: ["Custom builds are scoped around your exact requirements — fixed price, no surprises. We work through the details on a call."],
-      cta: { label: 'Book a free call →', href: '#contact' },
+      bot: ["Custom builds cover bespoke websites, AI agents, and workflow automation scoped around your exact requirements with a fixed price upfront."],
+      cta: { label: 'Book a strategy call →', href: WA_BOOK },
       replies: [{ label: '← Back', next: 'pricing' }, { label: '🏠 Menu', next: 'start' }]
     },
 
     timeline: {
-      bot: ["Most sites launch in as little as 5 working days. Larger builds take longer — we always give you a realistic timeline upfront before anything starts."],
+      bot: ["Launch-ready builds can ship in as little as 5 working days. Larger websites, AI agents, and multi-tool automations receive a tailored timeline upfront."],
       replies: [
         { label: 'How does the process work?', next: 'process' },
         { label: '📞 Book a call',             next: 'book'    },
@@ -56,7 +69,7 @@
       ]
     },
     process: {
-      bot: ["Four steps: Discover → Design → Build → Launch & grow. You always know what's happening next, and launch-ready sites can go live in as little as 5 days."],
+      bot: ["Four clear steps: Discover, Design, Build, and Launch & grow. You stay informed at every stage."],
       replies: [
         { label: '📞 Book a call', next: 'book'  },
         { label: '🏠 Menu',        next: 'start' },
@@ -64,17 +77,17 @@
     },
 
     services: {
-      bot: ["We build conversion-focused websites — one-pagers, business sites, webshops, and custom builds. We also offer SEO, analytics and AI integrations on top."],
+      bot: ["Elyus is an AI agency. We build AI agents and chatbots, workflow automation, custom websites (One-page site, Business website, Webshop, Custom build), SEO/AEO/GEO, analytics, and conversion optimization."],
       replies: [
-        { label: '💰 Pricing',     next: 'pricing' },
-        { label: '📈 Growth & SEO', next: 'growth'  },
-        { label: '📞 Book a call', next: 'book'    },
-        { label: '🏠 Menu',        next: 'start'   },
+        { label: '🤖 AI & Automation', next: 'ai'      },
+        { label: '📈 Growth & SEO',    next: 'growth'  },
+        { label: '💰 Pricing',         next: 'pricing' },
+        { label: '🏠 Menu',            next: 'start'   },
       ]
     },
 
     growth: {
-      bot: ["We offer SEO/AEO/GEO, conversion rate optimisation, analytics & reporting, and AI integrations — all to keep your site earning after launch."],
+      bot: ["We handle technical SEO, AEO/GEO for AI search engines (ChatGPT, Gemini, Claude, Perplexity), analytics dashboards, and conversion rate optimization."],
       replies: [
         { label: '📞 Book a call', next: 'book'  },
         { label: '🏠 Menu',        next: 'start' },
@@ -82,7 +95,7 @@
     },
 
     studio: {
-      bot: ["Elyus is a small, senior studio — no hand-offs, no account managers. 100+ websites delivered, avg. performance score of 98. Clients typically make their investment back within weeks."],
+      bot: ["Elyus is a senior AI and web agency serving clients worldwide, with direct access to the builders from kickoff to launch."],
       replies: [
         { label: 'See our work',   next: 'work'  },
         { label: '📞 Book a call', next: 'book'  },
@@ -90,25 +103,25 @@
       ]
     },
     work: {
-      bot: ["We've helped 100+ brands turn clicks into customers — across e-commerce, service businesses, B2B, hospitality and more."],
+      bot: ["We have delivered websites, online stores, and digital systems across retail, construction, hospitality, healthcare, and B2B services."],
       cta: { label: 'View Case Studies →', href: 'case-studies.html' },
       replies: [{ label: '🏠 Menu', next: 'start' }]
     },
 
     book: {
-      bot: ["A strategy call is free, 15–20 minutes, and zero pressure — we'll map out exactly what your site needs. You can also reach us on WhatsApp. 👇"],
-      cta:    { label: 'Book a strategy call →', href: '#contact'                   },
-      ctaAlt: { label: 'WhatsApp →',             href: 'https://wa.me/14849006722' },
+      bot: ["Book a short strategy call or message us directly on WhatsApp and we will scope your AI agent, automation, or website project."],
+      cta:    { label: 'Book a strategy call →', href: WA_BOOK },
+      ctaAlt: { label: 'WhatsApp →',             href: WA_CHAT },
       replies: [{ label: '🏠 Menu', next: 'start' }]
     },
 
     fallback: {
-      bot: ["I'm not sure I caught that — here's what I can help with:"],
+      bot: ["I did not catch that. Pick one of the options below or reach us on WhatsApp:"],
       replies: [
-        { label: '💰 Pricing',       next: 'pricing'  },
-        { label: '⏱ Timeline',       next: 'timeline' },
-        { label: '🛠 What we build',  next: 'services' },
-        { label: '📞 Book a call',   next: 'book'     },
+        { label: '🤖 AI & Automation', next: 'ai'       },
+        { label: '🌐 Websites & SEO',  next: 'services' },
+        { label: '💰 Pricing',         next: 'pricing'  },
+        { label: '📞 Book a call',     next: 'book'     },
       ]
     },
   };
@@ -116,14 +129,15 @@
   /* ── Keyword matching ────────────────────────────────────── */
   function matchInput(raw) {
     const t = raw.toLowerCase();
+    if (/ai|agent|bot|automat|workflow|crm/.test(t))                     return 'ai';
     if (/pric|cost|how much|fee|charg|quote/.test(t))                    return 'pricing';
     if (/timeline|how long|fast|days|urgent|deadline|quick/.test(t))     return 'timeline';
     if (/process|how.*(work|do)|step/.test(t))                           return 'process';
-    if (/seo|growth|analytic|traffic|convert|rank|search/.test(t))       return 'growth';
+    if (/seo|growth|analytic|traffic|convert|rank|search|aeo|geo/.test(t)) return 'growth';
     if (/studio|team|about|who|founder|people/.test(t))                  return 'studio';
     if (/case stud|work|portfolio|example|client/.test(t))               return 'work';
     if (/book|call|contact|talk|meet|schedule|appointment/.test(t))      return 'book';
-    if (/whatsapp|message|chat/.test(t))                                  return 'book';
+    if (/whatsapp|message|chat|email|support/.test(t))                   return 'book';
     if (/shop|store|ecommerce|e-commerce|product/.test(t))               return 'price_shop';
     if (/build|service|website|site|web|design|develop|create/.test(t))  return 'services';
     if (/hi|hello|hey|hiya|sup/.test(t))                                  return 'start';
@@ -239,7 +253,12 @@
       a.href = node.cta.href;
       a.className = 'ely-cta';
       a.textContent = node.cta.label;
-      if (node.cta.href.startsWith('#')) a.addEventListener('click', collapseChat);
+      if (node.cta.href.startsWith('#')) {
+        a.addEventListener('click', collapseChat);
+      } else if (node.cta.href.startsWith('http')) {
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+      }
       chipsRow.appendChild(a);
     }
     if (node.ctaAlt) {
