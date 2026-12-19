@@ -390,7 +390,6 @@
 
   /* ---------- Studio / team ---------- */
   .stat-row{display:flex;gap:60px;margin-bottom:100px;flex-wrap:wrap;}
-  .stat{}
   .stat .num{font-size:44px;font-weight:600;color:var(--blue);letter-spacing:-.02em;}
   .stat .label{font-size:14px;color:var(--muted);margin-top:6px;}
   .dark-section .stat .num{background:linear-gradient(135deg,#fff,var(--blue-light));-webkit-background-clip:text;background-clip:text;color:transparent;}
