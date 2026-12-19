@@ -136,13 +136,13 @@
 
 <section class="showreel-section">
   <div class="container">
-    <!-- [NEED: showreel video URL or embed] -->
-    <button class="showreel reveal" type="button" aria-label="Play showreel">
-      <span class="showreel-play" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      </span>
-      <span class="showreel-label">Watch our reel</span>
-    </button>
+    <div class="showreel showreel--video reveal">
+      <video id="showreelVideo" class="showreel-video" src="assets/elyus.mp4" muted loop playsinline preload="metadata" aria-label="Elyus showreel video"></video>
+      <button id="showreelMute" class="showreel-mute" type="button" aria-label="Unmute showreel" aria-pressed="false">
+        <svg class="icon-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg class="icon-unmuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+      </button>
+    </div>
   </div>
 </section>
 

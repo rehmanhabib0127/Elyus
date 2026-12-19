@@ -40,3 +40,41 @@ if(introEl){
   }
 }
 
+// Showreel video: autoplay when scrolled into view, pause when out of view
+const showreelVideo = document.getElementById('showreelVideo');
+const showreelMute = document.getElementById('showreelMute');
+if(showreelVideo){
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reelObserver = new IntersectionObserver((entries)=>{
+    entries.forEach((entry)=>{
+      if(entry.isIntersecting){
+        if(!prefersReducedMotion){
+          showreelVideo.play().catch(()=>{});
+        }
+      } else {
+        showreelVideo.pause();
+      }
+    });
+  }, { threshold: 0.35 });
+  reelObserver.observe(showreelVideo);
+
+  showreelVideo.addEventListener('click', ()=>{
+    if(showreelVideo.paused){ showreelVideo.play().catch(()=>{}); }
+    else{ showreelVideo.pause(); }
+  });
+
+  if(showreelMute){
+    showreelMute.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      showreelVideo.muted = !showreelVideo.muted;
+      const unmuted = !showreelVideo.muted;
+      showreelMute.classList.toggle('is-unmuted', unmuted);
+      showreelMute.setAttribute('aria-pressed', String(unmuted));
+      showreelMute.setAttribute('aria-label', unmuted ? 'Mute showreel' : 'Unmute showreel');
+      if(unmuted && showreelVideo.paused){
+        showreelVideo.play().catch(()=>{});
+      }
+    });
+  }
+}
+
