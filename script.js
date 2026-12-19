@@ -44,18 +44,16 @@ if(introEl){
 const showreelVideo = document.getElementById('showreelVideo');
 const showreelMute = document.getElementById('showreelMute');
 if(showreelVideo){
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  showreelVideo.muted = true;
   const reelObserver = new IntersectionObserver((entries)=>{
     entries.forEach((entry)=>{
       if(entry.isIntersecting){
-        if(!prefersReducedMotion){
-          showreelVideo.play().catch(()=>{});
-        }
+        showreelVideo.play().catch(()=>{});
       } else {
         showreelVideo.pause();
       }
     });
-  }, { threshold: 0.35 });
+  }, { threshold: 0.25 });
   reelObserver.observe(showreelVideo);
 
   showreelVideo.addEventListener('click', ()=>{
