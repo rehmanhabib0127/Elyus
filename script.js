@@ -45,6 +45,7 @@ const showreelVideo = document.getElementById('showreelVideo');
 const showreelMute = document.getElementById('showreelMute');
 if(showreelVideo){
   showreelVideo.muted = true;
+  showreelVideo.loop = true;
   const reelObserver = new IntersectionObserver((entries)=>{
     entries.forEach((entry)=>{
       if(entry.isIntersecting){
@@ -68,7 +69,9 @@ if(showreelVideo){
       const unmuted = !showreelVideo.muted;
       showreelMute.classList.toggle('is-unmuted', unmuted);
       showreelMute.setAttribute('aria-pressed', String(unmuted));
-      showreelMute.setAttribute('aria-label', unmuted ? 'Mute showreel' : 'Unmute showreel');
+      const label = unmuted ? 'Mute sound' : 'Enable sound';
+      showreelMute.setAttribute('aria-label', label);
+      showreelMute.setAttribute('title', label);
       if(unmuted && showreelVideo.paused){
         showreelVideo.play().catch(()=>{});
       }

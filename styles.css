@@ -639,7 +639,7 @@
   cursor:pointer;
 }
 .showreel--video{
-  aspect-ratio:16/9;overflow:hidden;position:relative;padding:0;
+  width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;padding:0;
   background:#060914;display:block;
 }
 .showreel-video{
@@ -647,18 +647,24 @@
 }
 .showreel-mute{
   position:absolute;right:18px;bottom:18px;z-index:2;
-  width:42px;height:42px;border-radius:50%;
-  background:rgba(10,14,30,.72);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.18);color:#fff;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(10,14,30,.76);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.22);color:#fff;
   display:flex;align-items:center;justify-content:center;
-  transition:background .2s ease, transform .2s ease, border-color .2s ease;
+  transition:opacity .22s ease, background .2s ease, transform .22s ease, border-color .2s ease;
 }
-.showreel-mute svg{width:18px;height:18px;}
+.showreel-mute svg{width:19px;height:19px;}
 .showreel-mute .icon-unmuted{display:none;}
+.showreel-mute.is-unmuted{
+  background:rgba(58,86,255,.88);border-color:rgba(255,255,255,.35);
+}
 .showreel-mute.is-unmuted .icon-muted{display:none;}
 .showreel-mute.is-unmuted .icon-unmuted{display:block;}
 @media (hover:hover){
-  .showreel-mute:hover{background:rgba(58,86,255,.88);border-color:rgba(255,255,255,.35);transform:scale(1.06);}
+  .showreel-mute{opacity:0;transform:scale(.92);}
+  .showreel--video:hover .showreel-mute,
+  .showreel--video:focus-within .showreel-mute{opacity:1;transform:scale(1);}
+  .showreel-mute:hover{background:rgba(58,86,255,.95);border-color:rgba(255,255,255,.45);transform:scale(1.06);}
 }
 .showreel-play{
   width:76px;height:76px;border-radius:50%;background:var(--white);color:var(--ink);
